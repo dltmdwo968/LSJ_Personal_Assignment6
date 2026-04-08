@@ -16,6 +16,7 @@ AMovingActor::AMovingActor()
 	MaxRange = 1000.0f;
 	MinRange = 100.0f;
 	
+	RandRange = FMath::RandRange(MinRange, MaxRange);
 	
 
 }
@@ -49,7 +50,6 @@ void AMovingActor::Tick(float DeltaTime)
 
 void AMovingActor::CheckDist(FVector First, FVector Second)
 {
-	RandRange = FMath::RandRange(MinRange, MaxRange);
 	if (FVector::Dist(StartLocation, GetActorLocation()) > RandRange)
 	{
 		MoveSpeed *= -1;
